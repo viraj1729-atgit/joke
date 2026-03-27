@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HumorHub | Personalized Jokes</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Humor<span>Hub</span></h1>
+            <p>Experience laughter, personalized for you.</p>
+        </header>
+
+        <main class="card">
+            <form action="/get-joke" method="POST">
+                <label for="name">Enter your name to begin:</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Alex" required>
+                <button type="submit">Generate Joke</button>
+            </form>
+
+            <% if (joke) { %>
+                <div class="result-area animate-fade-in">
+                    <hr>
+                    <h3>For <%= userName %>:</h3>
+                    <p class="joke-text">"<%= joke %>"</p>
+                </div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="error-message">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+        </main>
+
+        <footer>
+            <p>Powered by Express.js & JokeAPI</p>
+        </footer>
+    </div>
+</body>
+</html>
